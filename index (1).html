@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bato Bato Pick - Laro Natin</title>
+    <!-- Dito natin kinukuha ang disenyo mula sa style.css -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome para sa mga icon ng kamay -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Title -->
+        <h1 class="judul">BATO BATO PICK</h1>
+
+        <!-- Result Display Area -->
+        <div id="resultText" class="resultado">
+            <!-- Dito lalabas ang You Win / Cute Ako / Tabra -->
+        </div>
+
+        <!-- Hands Area -->
+        <div class="kamay-lugar">
+            
+            <!-- PLAYER 1 - KALIWA -->
+            <div id="player1" class="manlalaro kaliwa">
+                <div class="icon-kamay">
+                    <i id="hand1Icon" class="fa fa-hand-paper-o"></i>
+                </div>
+                <p class="pangalan">KALIWA</p>
+            </div>
+
+            <!-- CENTER BUTTON -->
+            <button id="pickButton" class="pindutan">
+                PICK!
+            </button>
+
+            <!-- PLAYER 2 - KANAN -->
+            <div id="player2" class="manlalaro kanan">
+                <div class="icon-kamay">
+                    <i id="hand2Icon" class="fa fa-hand-paper-o"></i>
+                </div>
+                <p class="pangalan">KANAN</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Dito natin kinukuha ang galaw at lohika mula sa script.js -->
+    <script src="script.js"></script>
+</body>
+</html>

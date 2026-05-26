@@ -1,0 +1,131 @@
+/* --- PANGKALAHATANG ANYO --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- LAMAN NG WEBSITE --- */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px;
+    text-align: center;
+}
+
+.judul {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: #ffffff;
+    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+}
+
+/* --- LUGAR NG RESULTA --- */
+.resultado {
+    height: 70px;
+    margin-bottom: 30px;
+}
+
+.resultado p {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    color: #ffd700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    font-weight: bold;
+}
+
+/* --- LUGAR NG DALAWANG KAMAY --- */
+.kamay-lugar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+@media (min-width: 768px) {
+    .kamay-lugar {
+        gap: 50px;
+    }
+}
+
+/* --- ANYO NG BAWAT MANLALARO --- */
+.manlalaro {
+    transition: all 0.3s ease;
+}
+
+.icon-kamay {
+    font-size: clamp(8rem, 20vw, 14rem);
+    color: #ffffff;
+    filter: drop-shadow(4px 4px 0px rgba(0, 0, 0, 0.2));
+}
+
+/* Baliktad ang kaliwang kamay para mukhang magkaharap */
+.kaliwa {
+    transform: scaleX(-1);
+}
+
+.pangalan {
+    font-size: 0.8rem;
+    color: #ffffff;
+    margin-top: 10px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* --- ANG PINDUTIN NA BUTTON --- */
+.pindutan {
+    background-color: #ff4757;
+    color: white;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.1rem;
+    padding: 18px 35px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 0px #c23616, 0 10px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.1s ease;
+    position: relative;
+    z-index: 10;
+}
+
+.pindutan:active {
+    transform: translateY(8px);
+    box-shadow: 0 0px 0px #c23616, 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.pindutan:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* --- ANIMASYON / GALAW --- */
+
+/* Panginginig ng kamay habang nagpili */
+.umuga {
+    animation: umugaGalaw 0.5s infinite ease-in-out;
+}
+
+@keyframes umugaGalaw {
+    0% { transform: rotate(-10deg) translateY(0); }
+    50% { transform: rotate(10deg) translateY(-15px); }
+    100% { transform: rotate(-10deg) translateY(0); }
+}
+
+/* Panginginig ng katawan */
+.kumutog {
+    animation: kumutogGalaw 0.5s infinite alternate;
+}
+
+@keyframes kumutogGalaw {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+}

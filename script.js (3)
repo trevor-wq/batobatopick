@@ -1,0 +1,94 @@
+// MGA PAGPIPILIAN LANG: BATO, PAPEL, GUNTING
+const mgaPagpipilian = [
+    { pangalan: 'bato', icon: 'fa-hand-rock-o' },
+    { pangalan: 'papel', icon: 'fa-hand-paper-o' },
+    { pangalan: 'gunting', icon: 'fa-hand-scissors-o' }
+];
+
+// KUNIN ANG MGA BAHAGI SA HTML
+const kamay1 = document.getElementById('hand1Icon');
+const kamay2 = document.getElementById('hand2Icon');
+const lugarResulta = document.getElementById('resultText');
+const buton = document.getElementById('pickButton');
+const player1Div = document.getElementById('player1');
+const player2Div = document.getElementById('player2');
+
+// ANG PANGUNAHING LARO
+function laroMuli() {
+    // 1. HUWAG IPAPINDOT HABANG GUMAGALAW
+    buton.disabled = true;
+    lugarResulta.innerHTML = ""; // Burahin ang lumang resulta
+
+    // 2. PAGALAWIN ANG MGA KAMAY (ANIMASYON)
+    kamay1.classList.add('umuga');
+    kamay2.classList.add('umuga');
+    player1Div.classList.add('kumutog');
+    player2Div.classList.add('kumutog');
+
+    // 3. MAGHINTAY NG SANDALI BAGO LUMABAS ANG RESULTA
+    setTimeout(() => {
+        
+        // TIGIL NA ANG PAGGALAW
+        kamay1.classList.remove('umuga');
+        kamay2.classList.remove('umuga');
+        player1Div.classList.remove('kumutog');
+        player2Div.classList.remove('kumutog');
+
+        // 4. RANDOM NA PAGPILI NG KAMAY
+        const random1 = Math.floor(Math.random() * mgaPagpipilian.length);
+        const random2 = Math.floor(Math.random() * mgaPagpipilian.length);
+
+        const pili1 = mgaPagpipilian[random1]; // Kay Kaliwa
+        const pili2 = mgaPagpipilian[random2]; // Kay Kanan
+
+        // 5. ILAGAY ANG ICON NG NAPIKILI
+        kamay1.className = `fa ${pili1.icon}`;
+        kamay2.className = `fa ${pili2.icon}`;
+
+        // 6. ALAMIN KUNG SINO ANG PANALO
+        const mensahe = suriinPanalo(pili1.pangalan, pili2.pangalan);
+
+        // 7. IPAKITA ANG RESULTA
+        lugarResulta.innerHTML = `<p>${mensahe}</p>`;
+
+        // 8. MAGHINTAY NG KONTI, TAPOS BABALIK ULIT SA BATO
+        setTimeout(() => {
+            // BUMALIK SA ORIGINAL NA BATO
+            kamay1.className = 'fa fa-hand-rock-o';
+            kamay2.className = 'fa fa-hand-rock-o';
+            
+            lugarResulta.innerHTML = ""; // BURAHIN ANG MENSAHE
+            buton.disabled = false; // PWDE NA ULIT PUMINDI
+
+        }, 1500); // Magtatagal ng 1.5 segundo ang resulta bago bumalik sa bato
+
+    }, 1000); // 1 segundo na paggalaw
+}
+
+// SISTEMA NG PAGTUKOY KUNG SINO ANG PANALO
+function suriinPanalo(a, b) {
+    // A = Kaliwa, B = Kanan
+
+    // ✅ KUNG PAREHAS SILA (Parehas Bato, Parehas Papel, Parehas Gunting)
+    if (a === b) {
+        return "TABLA BOI";
+    }
+
+    // ✅ KUNG KAILAN PANANALO ANG KALIWA
+    const panaloBaSiKaliwa = (
+        (a === 'bato' && b === 'gunting') ||
+        (a === 'papel' && b === 'bato') ||
+        (a === 'gunting' && b === 'papel')
+    );
+
+    if (panaloBaSiKaliwa) {
+        // UTOS MO: Kapag nanalo ang Kaliwa -> "CUTE AKO"
+        return "CUTE AKO!"; 
+    } else {
+        // UTOS MO: Kapag nanalo ang Kanan -> "YOU WIN"
+        return "MAS CUTE AKO!"; 
+    }
+}
+
+// IKONEKTA ANG BUTTON SA FUNCTION
+buton.addEventListener('click', laroMuli);
